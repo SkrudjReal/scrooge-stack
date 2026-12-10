@@ -97,8 +97,6 @@ New Obsidian setups are read-only. [Write access and backup details →](docs/SE
 
 [Setup & configuration](docs/SETUP.md) · [Updates & recovery](docs/SETUP.md#updates-rollback-and-troubleshooting) · [Checks & limitations](docs/SETUP.md#verification-and-limitations) · [Obsidian verification](obsidian/VERIFICATION.md)
 
-Based on [KISA Stack](https://github.com/howdeploy/kisa-stack). Upstream attribution and licenses remain with their authors. [Archived skills](skills/README.md) are separate from the main installer.
-
 <div align="center">
 
 ✦ **Build your stack. Keep your context.**
