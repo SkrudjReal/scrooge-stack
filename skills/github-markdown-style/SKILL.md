@@ -1,6 +1,6 @@
 ---
 name: github-markdown-style
-description: Apply the owner's approved GitHub Markdown layout and check portability and depersonalization before every agent-driven GitHub push, including requests to standardize or depersonalize a project, and when creating repositories or preparing GitHub-facing Markdown.
+description: Apply the owner's approved GitHub Markdown layout and require standardization, depersonalization, and official GitHub gitignore templates before every agent-driven GitHub push, including code-only pushes and repository setup.
 ---
 
 # GitHub Markdown style
@@ -31,8 +31,11 @@ cannot be fetched.
 
 ## Standardize and depersonalize before publication
 
-On every GitHub push, inspect the outgoing changes for portability and personal
-data, even when the user does not repeat these requests:
+Before EVERY GitHub push, including code-only pushes and small follow-ups,
+ALWAYS standardize and depersonalize the project and verify its `.gitignore`.
+This is mandatory even when the user does not repeat the request. Inspect the
+project's publishable files as well as the outgoing changes; checking only the
+README or the latest diff is insufficient.
 
 - **Standardize:** use the project's existing shared configuration and
   conventions instead of machine-specific duplicates. Replace accidental
@@ -51,6 +54,42 @@ data, even when the user does not repeat these requests:
 - Keep changes within the authorized scope and preserve functionality and user
   edits. Do not turn this check into an unrelated refactor. Verify any changed
   configuration or behavior with the relevant checks and report unresolved issues.
+
+## Mandatory gitignore preparation and verification
+
+1. Identify every language, framework and build tool used by the project. Build
+   or update `.gitignore` from the applicable official templates in
+   [github/gitignore](https://github.com/github/gitignore), combining templates
+   for multi-language projects. Fetch and inspect the actual upstream templates;
+   do not substitute a remembered generic list. Use relevant root templates and
+   `community/` templates, and add applicable editor/OS rules from `Global/`.
+   Record template source URLs in comments. Preserve useful existing rules and
+   intentional exceptions instead of blindly overwriting `.gitignore`. If no
+   upstream template exists for a technology, state that and add specific rules.
+   If upstream cannot be reached, retain existing templates, add the necessary
+   local exclusions and disclose that the upstream check could not be completed.
+2. ALWAYS extend those templates with project-specific exclusions for sensitive
+   and user-owned files: secrets and private `.env` files, credentials, keys,
+   account/authentication/MTProto sessions, browser and agent profiles, private
+   configuration, conversations, exports, downloaded private media and other
+   user data. Also exclude local runtime state, logs, caches, temporary files,
+   virtual environments, dependency directories and generated build artifacts
+   where applicable. Official language templates alone are insufficient.
+3. Keep sanitized example configuration, required lockfiles, source code,
+   intentional fixtures and public assets publishable. Use scoped patterns and
+   explicit exceptions; never hide all JSON, images or configuration files just
+   because some files of those types contain private data.
+4. Verify representative private/cache paths ARE ignored and required source
+   and example paths ARE NOT ignored with `git check-ignore --no-index -v`.
+   Review `git status --short`, `git diff --cached` and the outgoing commit range.
+   Run `git ls-files -ci --exclude-standard` to find tracked files now matching
+   ignore rules, and inspect other tracked files for missing exclusions.
+5. `.gitignore` does not untrack files or remove committed history. Remove
+   inappropriate tracked files from the index with a path-scoped
+   `git rm --cached` while preserving local data. Resolve sensitive content in
+   outgoing commits before pushing; never rewrite published history without
+   authorization. Do not push while known private content remains in the
+   publication. Report the checks actually performed and any unresolved limits.
 
 ## Style rules
 
@@ -98,6 +137,6 @@ image paths, links/anchors and Markdown structure; use a
 GitHub Markdown preview/API when available. Run checks relevant to the actual
 change. Report what was checked and any rendering limitation honestly.
 
-This skill adds a styling step, not permission to push, create issues, comment,
+This skill adds publication checks, not permission to push, create issues, comment,
 or publish releases. Follow existing authorization and Git workflow. It is an
 agent instruction, not a shell Git hook; manual terminal pushes do not invoke it.
