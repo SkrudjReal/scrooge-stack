@@ -11,7 +11,7 @@
 
 <img src="assets/scrooge-stack-cosmic-command-center.png" alt="Neon Scrooge Stack Dashboard: coding agents, tools and integrations" width="100%">
 
-[Quick start](#quick-start) · [The stack](#the-stack) · [Documentation](docs/SETUP.md) · [Report a bug](https://github.com/SkrudjReal/scrooge-stack/issues/new)
+[Quick start](#quick-start) · [The stack](#the-stack) · [Reverse](#reverse) · [Documentation](docs/SETUP.md) · [Report a bug](https://github.com/SkrudjReal/scrooge-stack/issues/new)
 
 <sub>Windows · WSL · Ubuntu — installation commands below.</sub>
 
@@ -28,12 +28,19 @@ Scrooge Stack sets up skills, MCP integrations and global instructions for **Cod
 | ✦ Workflow | [Ponytail](https://github.com/DietrichGebert/ponytail), [AAS](https://github.com/sickn33/agentic-awesome-skills) | Focused skills and task-based selection |
 | ◇ Web search | [Keenable](https://docs.keenable.ai/) | Primary web search and page fetch via remote MCP, with the official skill |
 | ✧ Web development | [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Google's web platform skill, searchable guides and browser compatibility guidance |
+| ◇ Reverse | [REA++](https://github.com/SkrudjReal/rea-plus-plus) | AI-guided IDA / Ghidra selection through existing MCP providers |
 | ◇ Search | [Graphify](https://github.com/Graphify-Labs/graphify), [XERJ](https://github.com/xerj-org/xerj), [Deploychan](https://github.com/howdeploy/deploychan_mcp) | Knowledge graphs, local search and a technical catalog |
 | ✧ Knowledge | [MCPVault](https://github.com/bitbonsai/mcpvault), [ObsidianDataWeave](https://github.com/howdeploy/ObsidianDataWeave), [Choirboy](https://github.com/howdeploy/choirboy-prompt) | Obsidian workflows and optional personal context |
 | ⌘ Environment | [ShellCheck](https://www.shellcheck.net/), [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) | Shell checks and optional Ubuntu/WSL configuration |
 | ♡ Presentation | [GitHub Markdown style](skills/github-markdown-style/SKILL.md) | Your [reference style](https://github.com/SkrudjReal/example-git-markdown), applied on repository creation and checked before each GitHub push |
 
 Graphify is required at the start of project work: reuse an existing graph or initialize one, then study the project through it. Ponytail activates only when requested. Choirboy is staged without activation until personalized.
+
+## Reverse
+
+[REA++](https://github.com/SkrudjReal/rea-plus-plus) is a REA fork with an AI workflow for choosing **IDA**, **Ghidra**, or **auto** through MCP.
+
+For **IDA Pro binaries**, contact [@geminka_ai](https://t.me/geminka_ai) on Telegram.
 
 ## Quick start
 
