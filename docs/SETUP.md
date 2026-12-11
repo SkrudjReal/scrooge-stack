@@ -30,7 +30,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Targets codex
 .\install.ps1 -Targets codex -ObsidianVault 'C:\Users\you\Documents\My Vault' -ObsidianWrite
 ```
 
-The ordered steps are Ponytail, Graphify, Deploychan, XERJ, AAS, Modern Web Guidance, ShellCheck and Oh My Zsh (Linux/WSL only), Obsidian, global instructions, then Choirboy. A failure stops the run; previously completed steps are not rolled back automatically. Correct the error and rerun. Dry-run prints intended actions without applying changes; it does not prove a download, CLI registration, or endpoint will work.
+The ordered steps are Ponytail, Graphify, Deploychan, XERJ, AAS, Modern Web Guidance, Paul Irish engineering skills, ShellCheck and Oh My Zsh (Linux/WSL only), Obsidian, global instructions, then Choirboy. A failure stops the run; previously completed steps are not rolled back automatically. Correct the error and rerun. Dry-run prints intended actions without applying changes; it does not prove a download, CLI registration, or endpoint will work.
 
 On Ubuntu/WSL, an existing ShellCheck is reused; otherwise the installer runs `sudo apt-get install -y shellcheck` (or `apt-get` as root). This may request the administrator password. If package lists are stale, run `sudo apt-get update` and retry. Check shell scripts with `shellcheck install.sh scripts/*.sh`. ShellCheck also runs on Windows when installed separately, but it checks shell scripts, not PowerShell; the PowerShell installer does not install it.
 
@@ -156,6 +156,33 @@ npx -y modern-web-guidance@latest retrieve light-dismiss-a-dialog
 Use `npx.cmd` in Windows PowerShell if script execution policy blocks `npx.ps1`. A search must return relevant IDs; retrieval must return the selected guide and compatibility information. These checks prove CLI operation, not that an already running agent has discovered the new skill. Upstream CLI telemetry can be disabled with `DISABLE_TELEMETRY=1`; see the [upstream privacy notes](https://github.com/GoogleChrome/modern-web-guidance#-telemetry--privacy).
 
 As with the other skill sources, reruns reuse the checkout and preserve installed skills rather than update them. To update, review upstream changes, update the clean source checkout, back up the installed skill and deliberately replace only that skill. To roll back, remove only the newly installed `modern-web-guidance` directories and its source checkout; no agent configuration is changed.
+
+## Paul Irish engineering skills
+
+Both installers run the shared `scripts/install-paulirish-skills.py` helper right after Modern Web Guidance. It clones [paulirish/skills](https://github.com/paulirish/skills), verifies its origin on reruns, and installs the curated 6-skill review/architecture subset into each selected agent's skills directory (skipping `.claude` artifacts and preserving existing skills):
+
+- `grizzled-red-teaming` ("Grizz" — skeptical read-only adversarial critic; passes `grizz.md` verbatim)
+- `accretion-bouncer` (diff/file anti-bloat auditor; passes `accretion_bouncer.md` verbatim)
+- `codebase-reckoning` (structural simplification for overgrown repositories)
+- `rethink` (code-blind from-scratch v2 design + v1-vs-v2 comparison)
+- `lexicon` (domain vocabulary authoring, audit and naming critique)
+- `authoring-agentic-skills` (balancing deterministic scripts vs. agentic instructions)
+
+Only the core 6 are installed by default to avoid duplicating already-installed stack capabilities (`modern-web-guidance`, `keenable-cli`, Chrome extensions) and to stay within host skill-context budgets. To install only this component, a custom subset, or all upstream skills:
+
+```bash
+python3 scripts/install-paulirish-skills.py --targets codex,agy --dry-run
+python3 scripts/install-paulirish-skills.py --targets codex,agy
+python3 scripts/install-paulirish-skills.py --targets agy --all
+```
+
+```powershell
+py -3 scripts/install-paulirish-skills.py --targets codex,agy --dry-run
+py -3 scripts/install-paulirish-skills.py --targets codex,agy
+py -3 scripts/install-paulirish-skills.py --targets agy --all
+```
+
+Restart selected agents to pick up the new skills and updated global instructions. To roll back, remove only the installed skill directories and the `sources/paulirish-skills` checkout.
 
 ## Keenable web search
 

@@ -36,6 +36,11 @@ function global:py {
         $global:LASTEXITCODE = 0
         return
     }
+    if ($args -match 'install-paulirish-skills.py') {
+        $global:PaulIrishTestArgs = @($args)
+        $global:LASTEXITCODE = 0
+        return
+    }
     throw 'Unexpected Python invocation in isolated installer test'
 }
 try {
@@ -54,6 +59,7 @@ try {
     [IO.File]::WriteAllText($Prompt, 'Personal instructions')
     & (Join-Path $Root 'install.ps1') -Targets agy -SkipXerj -SkipObsidian
     if (-not ($global:ModernWebTestArgs -contains 'agy') -or -not ($global:ModernWebTestArgs -contains (Join-Path $env:LOCALAPPDATA 'scrooge-stack'))) { throw 'Modern Web helper arguments missing' }
+    if (-not ($global:PaulIrishTestArgs -contains 'agy') -or -not ($global:PaulIrishTestArgs -contains (Join-Path $env:LOCALAPPDATA 'scrooge-stack'))) { throw 'Paul Irish helper arguments missing' }
     $First = [IO.File]::ReadAllText($Config)
     $FirstPrompt = [IO.File]::ReadAllText($Prompt)
     $Data = $First | ConvertFrom-Json
@@ -61,6 +67,7 @@ try {
     if ([IO.File]::ReadAllBytes($Config)[0] -eq 0xEF) { throw 'Unexpected UTF-8 BOM' }
     if (-not $FirstPrompt.Contains('Personal instructions')) { throw 'Prompt preservation failed' }
     if (-not $FirstPrompt.Contains('At the start of work on any project') -or -not $FirstPrompt.Contains('graphify-out/graph.json')) { throw 'Graphify project workflow missing' }
+    if (-not $FirstPrompt.Contains('grizzled-red-teaming') -or -not $FirstPrompt.Contains('accretion-bouncer')) { throw 'Paul Irish prompt guidance missing' }
     $GraphSkillText = [IO.File]::ReadAllText((Join-Path $HOME '.gemini\config\skills\graphify\SKILL.md'))
     if (-not $GraphSkillText.Contains('description: auto') -or $GraphSkillText.Contains('Use only when')) { throw 'Graphify automatic discovery was restricted' }
     if (-not (Get-ChildItem (Split-Path $Config) -Filter 'mcp_config.json.bak.*')) { throw 'MCP backup missing' }
@@ -103,7 +110,7 @@ try {
     if ([IO.File]::ReadAllText($CodexPrompt) -ne $StylePrompt) { throw 'Style prompt reinstall was not idempotent' }
     $env:CODEX_HOME = $null
     function global:py {
-        if ($args -match 'install-modern-web.py') { $global:LASTEXITCODE = 0; return }
+        if ($args -match 'install-modern-web.py|install-paulirish-skills.py') { $global:LASTEXITCODE = 0; return }
         $global:ObsidianTestArgs = @($args); $global:LASTEXITCODE = 0
     }
     & (Join-Path $Root 'install.ps1') -Targets agy -SkipXerj -ObsidianVault 'C:\Vault with spaces' -ObsidianRepo 'C:\Repo with spaces' -ObsidianWrite
@@ -112,10 +119,14 @@ try {
     & (Join-Path $Root 'install.ps1') -OnlyObsidian -Targets 'agy,gemini' -ObsidianVault 'C:\Vault with spaces'
     if ($global:ScroogeGitCalls -ne $BeforeGit) { throw 'Obsidian-only setup ran other components' }
     if (-not ($global:ObsidianTestArgs -contains 'agy,gemini')) { throw 'Obsidian-only target forwarding failed' }
-    function global:py { $global:LASTEXITCODE = if ($args -match 'install-modern-web.py') { 0 } else { 7 } }
+    function global:py { $global:LASTEXITCODE = if ($args -match 'install-modern-web.py|install-paulirish-skills.py') { 0 } else { 7 } }
     $Failed = $false
     try { & (Join-Path $Root 'install.ps1') -Targets agy -SkipXerj } catch { $Failed = $_.ToString().Contains('Obsidian installation failed') }
     if (-not $Failed) { throw 'Obsidian failure did not stop installer' }
+    function global:py { $global:LASTEXITCODE = if ($args -match 'install-modern-web.py') { 0 } else { 7 } }
+    $Failed = $false
+    try { & (Join-Path $Root 'install.ps1') -Targets agy -SkipXerj -SkipObsidian } catch { $Failed = $_.ToString().Contains('Paul Irish skills installation failed') }
+    if (-not $Failed) { throw 'Paul Irish failure did not stop installer' }
     function global:py { $global:LASTEXITCODE = 7 }
     $Failed = $false
     try { & (Join-Path $Root 'install.ps1') -Targets agy -SkipXerj -SkipObsidian } catch { $Failed = $_.ToString().Contains('Modern Web Guidance installation failed') }

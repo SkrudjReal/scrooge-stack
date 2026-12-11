@@ -31,6 +31,12 @@ if 'modern-web-guidance' in str(p):
  q=p/'skills'/'modern-web-guidance'; (q/'guides').mkdir(parents=True)
  (q/'SKILL.md').write_text('Google web skill'); (q/'guides/dialog.md').write_text('Dialog guide')
  (p/'LICENSE').write_text('Upstream license')
+if 'paulirish-skills' in str(p):
+ for name in ('grizzled-red-teaming','accretion-bouncer','codebase-reckoning','rethink','lexicon','authoring-agentic-skills'):
+  q=p/'skills'/name; q.mkdir(parents=True)
+  (q/'SKILL.md').write_text(f'Paul skill {name}')
+ (p/'skills/grizzled-red-teaming/grizz.md').write_text('Grizz persona')
+ (p/'skills/accretion-bouncer/accretion_bouncer.md').write_text('Bouncer persona')
 ''')
         self.mock('graphify', '''#!/usr/bin/env python3
 import os, pathlib
@@ -165,6 +171,32 @@ assert pathlib.Path(sys.argv[1]).name == 'install-obsidian.py'
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Modern Web Guidance installation failed', result.stderr)
         self.assertNotIn('10/10 Choirboy', result.stdout)
+
+    def test_paulirish_skills_install_preserves_skill_and_failure_stops(self):
+        result = self.run_installer('--skip-zsh')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        grizz_skill = self.home / '.gemini/config/skills/grizzled-red-teaming/SKILL.md'
+        grizz_persona = self.home / '.gemini/config/skills/grizzled-red-teaming/grizz.md'
+        bouncer_persona = self.home / '.gemini/config/skills/accretion-bouncer/accretion_bouncer.md'
+        self.assertEqual(grizz_skill.read_text(), 'Paul skill grizzled-red-teaming')
+        self.assertEqual(grizz_persona.read_text(), 'Grizz persona')
+        self.assertEqual(bouncer_persona.read_text(), 'Bouncer persona')
+        prompt_text = (self.home / '.gemini/GEMINI.md').read_text()
+        self.assertIn('grizzled-red-teaming', prompt_text)
+        self.assertIn('accretion-bouncer', prompt_text)
+        grizz_skill.write_text('Owner grizz')
+        repeat = self.run_installer('--skip-zsh')
+        self.assertEqual(repeat.returncode, 0, repeat.stderr)
+        self.assertEqual(grizz_skill.read_text(), 'Owner grizz')
+        env = dict(self.env, TEST_FAIL_URL='paulirish/skills')
+        bad_home = self.root / 'paulirish-fail-home'
+        bad_home.mkdir()
+        env['HOME'] = str(bad_home)
+        env['XDG_DATA_HOME'] = str(bad_home / '.local/share')
+        failed = self.run_installer('--skip-zsh', env=env)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn('Paul Irish skills installation failed', failed.stderr)
+        self.assertNotIn('10/10 Choirboy', failed.stdout)
 
     def test_github_style_installs_for_all_hosts_and_preserves_local_edits(self):
         self.mock('codex', "#!/usr/bin/env python3\nimport json,sys\nurl = 'https://api.keenable.ai/mcp-public' if sys.argv[3] == 'keenable' else 'https://mcp.deploychan.webcam/mcp'\nprint(json.dumps({'transport': {'url': url}}))\n")

@@ -26,6 +26,7 @@ Scrooge Stack sets up skills, MCP integrations and global instructions for **Cod
 | | Tools | Purpose |
 | :--- | :--- | :--- |
 | ✦ Workflow | [Ponytail](https://github.com/DietrichGebert/ponytail), [AAS](https://github.com/sickn33/agentic-awesome-skills) | Focused skills and task-based selection |
+| ◇ Engineering review | [Paul Irish skills](https://github.com/paulirish/skills) | Curated red-teaming (`Grizz`), diff anti-bloat (`accretion-bouncer`), reckoning, rethink and lexicon |
 | ◇ Web search | [Keenable](https://docs.keenable.ai/) | Primary web search and page fetch via remote MCP, with the official skill |
 | ✧ Web development | [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) | Google's web platform skill, searchable guides and browser compatibility guidance |
 | ◇ Reverse | [REA++](https://github.com/SkrudjReal/rea-plus-plus) | AI-guided IDA / Ghidra selection through existing MCP providers |

@@ -1,4 +1,4 @@
-# Scrooge Stack bootstrap for Windows 10/11 PowerShell 5.1+.
+﻿# Scrooge Stack bootstrap for Windows 10/11 PowerShell 5.1+.
 # Uses existing agent CLIs; MCPVault is a client-launched local stdio process.
 param(
     [string]$Targets = 'codex,agy,gemini',
@@ -375,6 +375,18 @@ else {
     elseif (Available 'python') { & python @ModernWebArgs }
     else { throw 'Modern Web Guidance requires Python 3.9+ and Node.js 22+ with npm/npx' }
     if ($LASTEXITCODE -ne 0) { throw 'Modern Web Guidance installation failed' }
+}
+
+# Paul Irish curated engineering skills (shared native Python helper).
+Log 'Paul Irish skills (curated review & anti-bloat skills)'
+$PaulIrishArgs = @((Join-Path $Root 'scripts\install-paulirish-skills.py'), '--targets', $Targets,
+    '--data-dir', (Split-Path $DataDir -Parent))
+if ($DryRun) { $PaulIrishArgs += '--dry-run'; Log ('[dry-run] Python ' + ($PaulIrishArgs -join ' ')) }
+else {
+    if (Available 'py') { & py -3 @PaulIrishArgs }
+    elseif (Available 'python') { & python @PaulIrishArgs }
+    else { throw 'Paul Irish skills installer requires Python 3.9+ and Git' }
+    if ($LASTEXITCODE -ne 0) { throw 'Paul Irish skills installation failed' }
 }
 
 # 6. Same portable helper as Linux; native Python, no Bash or REST API required.

@@ -348,6 +348,12 @@ modern_web_args=(--targets "$TARGETS" --data-dir "$DATA_DIR")
 if ((DRY_RUN)); then modern_web_args+=(--dry-run); fi
 python3 "$ROOT/scripts/install-modern-web.py" "${modern_web_args[@]}" || warn 'Modern Web Guidance installation failed'
 
+# Paul Irish curated engineering skills (shared native Python helper).
+say 'Paul Irish skills (curated review & anti-bloat skills)'
+paulirish_args=(--targets "$TARGETS" --data-dir "$DATA_DIR")
+if ((DRY_RUN)); then paulirish_args+=(--dry-run); fi
+python3 "$ROOT/scripts/install-paulirish-skills.py" "${paulirish_args[@]}" || warn 'Paul Irish skills installation failed'
+
 # 6. ShellCheck checks shell scripts and is installed from Ubuntu's package repository.
 say '6/10 ShellCheck'
 if command -v shellcheck >/dev/null; then
